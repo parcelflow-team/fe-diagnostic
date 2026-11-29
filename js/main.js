@@ -17,6 +17,10 @@ function getLabels(parcels) {
 console.log(getInTransit(parcels));
 console.log(getLabels(parcels));
 
+const parcelStatus = document.getElementById("parcelStatus");
+const btnTransit = document.getElementById("btnTransit");
+const btnDelivered = document.getElementById("btnDelivered");
+
 const parcelInput = document.getElementById("parcel_name");
 const addButton = document.getElementById("parcel_button");
 const parcelList = document.getElementById("parcel_list");
@@ -29,6 +33,16 @@ addButton.addEventListener("click", function () {
         parcelList.appendChild(li);
         parcelInput.value = "";
     }
+});
+
+btnTransit.addEventListener("click", function () {
+    parcelStatus.textContent = "In Transit";
+    parcelStatus.style.color = "orange";
+});
+
+btnDelivered.addEventListener("click", function () {
+    parcelStatus.textContent = "Delivered";
+    parcelStatus.style.color = "green";
 });
 
 const newParcels = [...parcels, { id: "PF-77", destination: "madaba", status: "in_transit" }];

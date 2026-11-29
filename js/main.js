@@ -24,16 +24,24 @@ const btnDelivered = document.getElementById("btnDelivered");
 const parcelInput = document.getElementById("parcel_name");
 const addButton = document.getElementById("parcel_button");
 const parcelList = document.getElementById("parcel_list");
+const errorMessage = document.getElementById("errorMessage");
+
 
 addButton.addEventListener("click", function () {
     const text = parcelInput.value.trim();
     if (text !== "") {
+        errorMessage.textContent = "";
         const li = document.createElement("li");
         li.textContent = text;
         parcelList.appendChild(li);
         parcelInput.value = "";
-    }
+    } else
+         {
+            errorMessage.textContent = "Please enter a tracking number";
+            errorMessage.style.color = "red";
+         }
 });
+
 
 btnTransit.addEventListener("click", function () {
     parcelStatus.textContent = "In Transit";

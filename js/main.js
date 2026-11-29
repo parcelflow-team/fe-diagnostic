@@ -66,7 +66,7 @@ const fetchBox = document.getElementById("Fetch");
 fetch("https://jsonplaceholder.typicode.com/posts/1")
     .then(function (response) {
         if (!response.ok) {
-            throw new Error("Not found");
+            throw new Error("Post not found");
         }
         return response.json();
     })
@@ -74,5 +74,5 @@ fetch("https://jsonplaceholder.typicode.com/posts/1")
         fetchBox.textContent = data.id + " " + data.title;
     })
     .catch(function () {
-        fetchBox.textContent = "Not found";
+        fetchBox.textContent = "Post not found";
     });

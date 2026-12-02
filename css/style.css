@@ -17,3 +17,15 @@
     background-color: #1e293b;
     text-align: center;
 }
+
+.error-text {
+    color: red;
+}
+
+.status-transit {
+    color: orange;
+}
+
+.status-delivered {
+    color: green;
+}

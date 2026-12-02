@@ -17,40 +17,57 @@ function getLabels(parcels) {
 console.log(getInTransit(parcels));
 console.log(getLabels(parcels));
 
-const parcelStatus = document.getElementById("parcelStatus");
-const btnTransit = document.getElementById("btnTransit");
-const btnDelivered = document.getElementById("btnDelivered");
+const parcelStatus = document.getElementById("parcel-status");
+const btnTransit = document.getElementById("btn-transit");
+const btnDelivered = document.getElementById("btn-delivered");
 
-const parcelInput = document.getElementById("parcel_name");
-const addButton = document.getElementById("parcel_button");
-const parcelList = document.getElementById("parcel_list");
-const errorMessage = document.getElementById("errorMessage");
+const parcelInput = document.getElementById("parcel-input");
+const parcelList = document.getElementById("parcel-list");
+const parcelForm = document.getElementById("parcel-form");
+const errorMessage = document.getElementById("error-message");
 
+function renderParcels()
+{
+    parcelList.replaceChildren();
+    parcels.forEach((parcel) => {
+        const li = document.createElement("li");
+        li.textContent = `${parcel.id} - ${parcel.destination} (${parcel.status})`;
+        parcelList.appendChild(li);
+    });
+}
 
-addButton.addEventListener("click", function () {
+    parcelForm.addEventListener("submit", function (event) {
+    event.preventDefault();
     const text = parcelInput.value.trim();
+
     if (text !== "") {
         errorMessage.textContent = "";
-        const li = document.createElement("li");
-        li.textContent = text;
-        parcelList.appendChild(li);
-        parcelInput.value = "";
-    } else
-         {
-            errorMessage.textContent = "Please enter a tracking number";
-            errorMessage.style.color = "red";
-         }
-});
+        errorMessage.classList.remove("error-text");
 
+        parcels.push({
+            id: text,
+            destination: "Amman",
+            status: "pending"
+        });
+
+        renderParcels();
+        parcelInput.value = "";
+    } else {
+        errorMessage.textContent = "Please enter a tracking number";
+        errorMessage.classList.add("error-text");
+    }
+});
 
 btnTransit.addEventListener("click", function () {
     parcelStatus.textContent = "In Transit";
-    parcelStatus.style.color = "orange";
+    parcelStatus.classList.remove("status-delivered");
+    parcelStatus.classList.add("status-transit");
 });
 
 btnDelivered.addEventListener("click", function () {
     parcelStatus.textContent = "Delivered";
-    parcelStatus.style.color = "green";
+    parcelStatus.classList.remove("status-transit");
+    parcelStatus.classList.add("status-delivered");
 });
 
 const newParcels = [...parcels, { id: "PF-77", destination: "madaba", status: "in_transit" }];
@@ -61,7 +78,7 @@ const newList = newParcels.map((parcel) => {
 console.log(newList);
 console.log(parcels[0].address?.city);
 
-const fetchBox = document.getElementById("Fetch");
+const fetchBox = document.getElementById("fetch");
 
 fetch("https://jsonplaceholder.typicode.com/posts/1")
     .then(function (response) {
@@ -76,3 +93,4 @@ fetch("https://jsonplaceholder.typicode.com/posts/1")
     .catch(function () {
         fetchBox.textContent = "Post not found";
     });
+    renderParcels();

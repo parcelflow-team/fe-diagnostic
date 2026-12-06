@@ -11,21 +11,23 @@
     
 <div class="parcel-card">
     <h3>Tracking number: RA123456789CN</h3>
-    <p id="parcelStatus">Status: in-transit</p>
+    <p id="parcel-status">Status: in-transit</p>
     <p>Destination: Amman</p>
 </div>
 
-<button id="btnTransit">Mark In Transit</button>
-<button id="btnDelivered">Mark Delivered</button>
+<button id="btn-transit">Mark In Transit</button>
+<button id="btn-delivered">Mark Delivered</button>
 
 <section>
-    <input type="text" name="Tracking_number" id="parcel_name">
-    <button id="parcel_button">Add</button>
-    <p id="errorMessage"></p>
-    <ul id="parcel_list"></ul>
+    <form id="parcel-form">
+     <input type="text" name="Tracking_number" id="parcel-input">
+     <button type="submit" id="parcel-button">Add</button>
+    </form>
+    <p id="error-message"></p>
+    <ul id="parcel-list"></ul>
 </section>
 
-<div id="Fetch"></div>
+<div id="fetch"></div>
 
 </body>
 </html>

@@ -1,9 +1,9 @@
 const parcels = [
-    { id: "PF-12", destination: "Amman", status: "in_transit" },
-    { id: "PF-14", destination: "Aqaba", status: "pending" },
-    { id: "PF-17", destination: "Zarqa", status: "delivered" },
-    { id: "PF-19", destination: "Irbid", status: "delivered" },
-    { id: "PF-45", destination: "Salt", status: "pending" }
+    { trackingNumber: "PF-12", receiver: "Omar",  city: "Amman", weightKg: 5.5,  status: "OutForDelivery" },
+    { trackingNumber: "PF-14", receiver: "Ahmed", city: "Aqaba", weightKg: 7.9,  status: "Created" },
+    { trackingNumber: "PF-17", receiver: "Obida", city: "Zarqa", weightKg: 12.5, status: "AtHub" },
+    { trackingNumber: "PF-19", receiver: "Amer",  city: "Irbid", weightKg: 20.3, status: "Delivered" },
+    { trackingNumber: "PF-45", receiver: "Noor",  city: "Salt",  weightKg: 55.4, status: "OutForDelivery" }
 ];
 
 function getInTransit(parcels) {
@@ -20,43 +20,68 @@ console.log(getLabels(parcels));
 const parcelStatus = document.getElementById("parcel-status");
 const btnTransit = document.getElementById("btn-transit");
 const btnDelivered = document.getElementById("btn-delivered");
-
-const parcelInput = document.getElementById("parcel-input");
 const parcelList = document.getElementById("parcel-list");
 const parcelForm = document.getElementById("parcel-form");
-const errorMessage = document.getElementById("error-message");
+const receiverInput = document.getElementById("receiver-input");
+const cityInput = document.getElementById("city-input");
+const weightKginput = document.getElementById("weight-input");
+const receiverError = document.getElementById("receiver-error");
+const cityError = document.getElementById("city-error");
+const weightError = document.getElementById("weight-error");
+
+
 
 function renderParcels()
 {
     parcelList.replaceChildren();
     parcels.forEach((parcel) => {
         const li = document.createElement("li");
-        li.textContent = `${parcel.id} - ${parcel.destination} (${parcel.status})`;
+        li.textContent = `${parcel.trackingNumber} - ${parcel.receiver} (${parcel.city} (${parcel.weightKg}) (${parcel.status}) )`;
         parcelList.appendChild(li);
     });
 }
 
     parcelForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    const text = parcelInput.value.trim();
+    
+    let isValid = true;
+    receiverError.textContent = "";
+    cityError.textContent = "";
+    weightError.textContent = "";
+    const receiver = receiverInput.value.trim();
+    const city = cityInput.value.trim();
+    const weight = Number(weightKginput.value);
 
-    if (text !== "") {
-        errorMessage.textContent = "";
-        errorMessage.classList.remove("error-text");
-
-        parcels.push({
-            id: text,
-            destination: "Amman",
-            status: "pending"
-        });
-
-        renderParcels();
-        parcelInput.value = "";
-    } else {
-        errorMessage.textContent = "Please enter a tracking number";
-        errorMessage.classList.add("error-text");
+    if (receiverInput.value.trim() === "") {
+        receiverError.textContent = "Receiver name is required";
+                isValid = false;
     }
+    
+    if (cityInput.value.trim() === "") {
+        cityError.textContent = "city is required";
+        isValid = false;
+    }
+    
+    if (weightKginput.value.trim() === "" || weight <= 0 || weight > 70) {
+    weightError.textContent = "Weight must be between 0 and 70 kg";
+    isValid = false;
+    }
+
+    if (!isValid) return;
+
+parcels.push({
+    trackingNumber: `PF-${Date.now().toString().slice(-4)}`,
+    receiver: receiver,
+    city: city,
+    weightKg: weight,
+    status: "Created"
 });
+
+renderParcels();
+parcelForm.reset();
+
+
+    });
 
 btnTransit.addEventListener("click", function () {
     parcelStatus.textContent = "In Transit";

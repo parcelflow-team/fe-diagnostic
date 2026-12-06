@@ -133,6 +133,21 @@ const driverName = parcels[0].driver?.Name ?? "unknown Driver";
 const driverPhone = parcels[0].driver?.Phone ?? "unknown phone";
 const driverInfo = `${driverName} - ${driverPhone}`;
 
+const sortLoop = [...parcels];
+for (let i = 0; i < sortLoop.length - 1; i++)
+{
+    for (let j = i + 1; j < sortLoop.length; j++)
+    {
+        if (sortLoop[i].weightKg > sortLoop[j].weightKg)
+        {
+            const temp = sortLoop[i];
+            sortLoop[i] = sortLoop[j];
+            sortLoop[j] = temp;
+        }
+    }
+}
+
+const sortMethod = [...parcels].sort((parcel1, parcel2) => parcel1.weightKg - parcel2.weightKg);
 
 console.log(trackingNumbersLoop);
 console.log(trackingNumbersMap);
@@ -154,3 +169,8 @@ const parcelsJson = JSON.stringify(parcels);
 const parcelparse = JSON.parse(parcelsJson);
 console.log(parcelsJson);
 console.log(parcelparse);
+
+
+console.log("sortLoop:", sortLoop);
+console.log("sortMethod:", sortMethod);
+console.log("original parcels:", parcels);

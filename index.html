@@ -20,9 +20,17 @@
 
 <section>
     <form id="parcel-form">
-     <input type="text" name="Tracking_number" id="parcel-input">
-     <button type="submit" id="parcel-button">Add</button>
+     <input type="text" name = "Receiver name" id="receiver-input" placeholder = "receiver">
+     <small id="receiver-error" class="error"></small>
+
+     <input type="text" name = "City" id="city-input" placeholder = "City">
+     <small id="city-error" class="error"></small>
+
+     <input type="number" name="weight" id="weight-input" step="any" placeholder = "weight (kg)">
+     <small id="weight-error" class="error"></small>
+     <button type="submit" id ="parcel-button">Add</button>
     </form>
+    
     <p id="error-message"></p>
     <ul id="parcel-list"></ul>
 </section>

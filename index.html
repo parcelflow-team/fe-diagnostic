@@ -32,6 +32,18 @@
     </form>
     
     <p id="error-message"></p>
+    <input type="text" name="search" id="search-input" placeholder="Search by tracking, receiver, or City...">
+    <select id="status-filter">
+        <option value="All">All</option>
+        <option value="Created">Created</option>
+        <option value="PickedUp">PickedUp</option>
+        <option value="AtHub">AtHub</option>
+        <option value="OutForDelivery">OutForDelivery</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Failed">Failed</option>
+    </select>
+    <p id="parcel-counter"></p>
+
     <ul id="parcel-list"></ul>
 </section>
 

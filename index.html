@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>parcel card</title>
-<link rel="stylesheet" href="css/style.css">
-<script src="js/main.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
     
@@ -20,18 +20,30 @@
 
 <section>
     <form id="parcel-form">
-     <input type="text" name = "Receiver name" id="receiver-input" placeholder = "receiver">
-     <small id="receiver-error" class="error"></small>
+        <input type="text" name="Receiver name" id="receiver-input" placeholder="receiver">
+        <small id="receiver-error" class="error"></small>
 
-     <input type="text" name = "City" id="city-input" placeholder = "City">
-     <small id="city-error" class="error"></small>
+        <input type="text" name="City" id="city-input" placeholder="City">
+        <small id="city-error" class="error"></small>
 
-     <input type="number" name="weight" id="weight-input" step="any" placeholder = "weight (kg)">
-     <small id="weight-error" class="error"></small>
-     <button type="submit" id ="parcel-button">Add</button>
+        <input type="number" name="weight" id="weight-input" step="any" placeholder="weight (kg)">
+        <small id="weight-error" class="error"></small>
+        <button type="submit" id="parcel-button">Add</button>
     </form>
     
     <p id="error-message"></p>
+    <input type="text" name="search" id="search-input" placeholder="Search by tracking, receiver, or City...">
+    <select id="status-filter">
+        <option value="All">All</option>
+        <option value="Created">Created</option>
+        <option value="PickedUp">PickedUp</option>
+        <option value="AtHub">AtHub</option>
+        <option value="OutForDelivery">OutForDelivery</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Failed">Failed</option>
+    </select>
+    <p id="parcel-counter"></p>
+
     <ul id="parcel-list"></ul>
 </section>
 

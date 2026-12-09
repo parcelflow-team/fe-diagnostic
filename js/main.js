@@ -1,6 +1,16 @@
-const Storage_Key = "parcelflow_parcels";
-const SavedParcels = JSON.parse(localStorage.getItem(Storage_Key));
-const parcels = SavedParcels ? SavedParcels : [
+const STORAGE_KEY = "parcelflow_parcels";
+
+let savedParcels = null;
+try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(parsed)) {
+        savedParcels = parsed;
+    }
+} catch (error) {
+    savedParcels = null;
+}
+
+const parcels = savedParcels ? savedParcels : [
     { trackingNumber: "PF-12", receiver: "Omar",  city: "Amman", weightKg: 5.5,  status: "OutForDelivery" },
     { trackingNumber: "PF-14", receiver: "Ahmed", city: "Aqaba", weightKg: 7.9,  status: "Created" },
     { trackingNumber: "PF-17", receiver: "Obida", city: "Zarqa", weightKg: 12.5, status: "AtHub" },
@@ -9,7 +19,7 @@ const parcels = SavedParcels ? SavedParcels : [
 ];
 
 function saveParcels() {
-    localStorage.setItem(Storage_Key, JSON.stringify(parcels));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(parcels));
 }
 
 function getInTransit(parcels) {
@@ -75,8 +85,10 @@ searchInput.addEventListener("input", renderParcels);
 statusFilter.addEventListener("change", renderParcels);
 
 parcelList.addEventListener("click", function (event) {
-    const trackingNumber = event.target.dataset.id;
-    if (!trackingNumber) return;
+    const deleteButton = event.target.closest("button[data-id]");
+    if (!deleteButton) return;
+
+    const trackingNumber = deleteButton.dataset.id;
 
     const index = parcels.findIndex((parcel) => parcel.trackingNumber === trackingNumber);
     if (index !== -1) {

@@ -1,0 +1,89 @@
+body {
+    background-color: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.parcel-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    color: white;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.parcel-card h3,
+.parcel-card p {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 0;
+    background-color: #1e293b;
+    text-align: center;
+}
+
+.error-text {
+    color: red;
+    font-size: 14px;
+}
+
+.status-transit {
+    color: orange;
+}
+
+.status-delivered {
+    color: green;
+}
+
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e293b;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background-color: #334155;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+input, select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background-color: #1e293b;
+    color: white;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e293b;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+li button {
+    background-color: #dc2626;
+    margin: 0;
+}

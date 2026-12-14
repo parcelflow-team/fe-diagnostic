@@ -65,14 +65,6 @@ function first<T>(items: T[]): T | undefined {
   return items[0];
 }
 
-export async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`HTTP error: ${response.status}`);
-  }
-  return (await response.json()) as T;
-}
-
 console.log(cityBus);
 console.log(maxLimit);
 console.log(isOpen);

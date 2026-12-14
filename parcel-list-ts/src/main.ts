@@ -1,6 +1,6 @@
 import "./style.css";
 import type { Parcel, User } from "./types";
-import { fetchJson } from "./practice-f5";
+import { fetchJson } from "./api";
 
 const STORAGE_KEY = "parcelflow_parcels";
 
